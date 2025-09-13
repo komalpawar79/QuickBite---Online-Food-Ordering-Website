@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickBite - Take a bite, feel the delight</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-light: #CAD2C5;
+            --primary: #84A98C;
+            --secondary: #52796F;
+            --dark: #354F52;
+            --darkest: #2F3E46;
+            --font-family: 'Poppins', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg-light);
+            color: var(--darkest);
+            overflow-x: hidden;
+        }
+
+        section {
+            padding: 80px 10%;
+            position: relative;
+            z-index: 2;
+            background-color: var(--bg-light);
+        }
+
+        section h2 {
+            text-align: center;
+            font-size: 2.8rem;
+            color: var(--dark);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .btn-menu {
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-menu:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 10%;
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            width: 100%;
+        }
+
+        .navbar-left {
+            text-align: left;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--dark);
+            text-decoration: none;
+        }
+
+        .tagline {
+            font-size: 0.8rem;
+            color: var(--secondary);
+            margin-top: -5px;
+        }
+
+        .navbar-right {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--darkest);
+            font-weight: 600;
+            position: relative;
+            padding-bottom: 5px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .btn-login {
+            background-color: var(--dark);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .btn-login:hover {
+            background-color: var(--darkest);
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--darkest);
+        }
+        .mobile-nav {
+            display: none;
+        }
+
+      
+        .hero-section {
+            min-height: calc(100vh - 70px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(to bottom, #CAD2C5, #eef1ee);
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-text h1 {
+            font-size: 3rem;
+            color: var(--darkest);
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            color: var(--secondary);
+            margin-top: 10px;
+            margin-bottom: 50px;
+        }
+
+        .canteen-cards-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            width: 100%;
+        }
+
+        .canteen-card {
+            background-color: transparent;
+            height: 350px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .canteen-card:hover .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .card-front {
+            background-color: var(--dark);
+            color: white;
+        }
+
+        .card-front img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+            filter: brightness(0.6);
+            transition: filter 0.4s ease;
+        }
+        .canteen-card:hover .card-front img {
+            filter: brightness(0.4);
+        }
+
+        .card-front h3 {
+            position: relative;
+            z-index: 2;
+            font-size: 1.8rem;
+            padding: 10px;
+        }
+
+        .card-back {
+            background: var(--secondary);
+            color: white;
+            transform: rotateY(180deg);
+            padding: 20px;
+        }
+
+        .card-back h4 {
+            font-size: 1.2rem;
+            color: var(--bg-light);
+            margin-bottom: 10px;
+        }
+
+        .card-back p {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+
+        
+        .menu-section {
+            background-color: #fff;
+        }
+
+        .menu-subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            color: var(--secondary);
+            margin-bottom: 50px;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-item {
+            background-color: var(--bg-light);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            padding: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .menu-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .menu-item h3 {
+            font-size: 1.4rem;
+            color: var(--darkest);
+            margin-bottom: 10px;
+        }
+
+        .menu-item p {
+            font-size: 0.9rem;
+            color: var(--dark);
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .menu-item .price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+
+      
+        .parallax-container {
+            position: relative;
+            height: 100vh;
+            overflow: hidden;
+        }
+        
+        .parallax-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1555244162-803834f70033?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            z-index: 1;
+        }
+        
+        .parallax-content {
+            position: relative;
+            z-index: 2;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 0 10%;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        .about-section {
+            background-color: var(--bg-light);
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+        .about-text p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--dark);
+            margin-bottom: 20px;
+        }
+        .about-craving {
+            font-size: 1.3rem !important;
+            font-weight: 600;
+            color: var(--secondary) !important;
+            margin-top: 30px;
+            margin-bottom: 30px !important;
+        }
+
+        .about-image {
+            flex: 1;
+        }
+        .about-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: -15px 15px 0px var(--primary);
+        }
+
+      
+        .testimonials-section {
+            background-color: #fff;
+            padding-bottom: 120px;
+        }
+        .testimonial-container {
+            display: flex;
+            gap: 30px;
+            overflow-x: auto;
+            padding-bottom: 30px; 
+            scrollbar-width: thin;
+            scrollbar-color: var(--primary) var(--bg-light);
+        }
+       
+        .testimonial-container::-webkit-scrollbar {
+        height: 8px;
+        }
+        .testimonial-container::-webkit-scrollbar-track {
+        background: var(--bg-light);
+        border-radius: 10px;
+        }
+        .testimonial-container::-webkit-scrollbar-thumb {
+        background-color: var(--primary);
+        border-radius: 10px;
+        }
+
+        .testimonial-card {
+            flex: 0 0 350px; 
+            background: var(--bg-light);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+            border-left: 5px solid var(--primary);
+        }
+        .testimonial-card p {
+            font-size: 1rem;
+            font-style: italic;
+            color: var(--darkest);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        .testimonial-card h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+        .testimonial-card span {
+            font-size: 0.9rem;
+            color: var(--dark);
+        }
+
+     
+        .contact-section {
+            background-color: var(--dark);
+            color: var(--bg-light);
+        }
+        .contact-section h2 {
+            color: #fff;
+        }
+
+        .contact-container {
+            display: flex;
+            gap: 50px;
+            background: var(--darkest);
+            padding: 40px;
+            border-radius: 15px;
+        }
+        .contact-info {
+            flex: 1;
+        }
+        .contact-info h3, .contact-form h3 {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            color: #fff;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary);
+            display: inline-block;
+        }
+        .contact-info p {
+            margin-bottom: 15px;
+            line-height: 1.7;
+            font-size: 1.1rem;
+        }
+        .contact-info p i {
+            color: var(--primary);
+            margin-right: 15px;
+            width: 20px;
+        }
+        .map {
+            margin-top: 30px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .contact-form {
+            flex: 1;
+        }
+        .contact-form form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            background: var(--dark);
+            color: #fff;
+            font-family: var(--font-family);
+            font-size: 1rem;
+        }
+        .contact-form input::placeholder, .contact-form textarea::placeholder {
+            color: #b0c0bc;
+        }
+        .contact-form button {
+            align-self: flex-start;
+        }
+
+      
+        .footer {
+            background-color: var(--darkest);
+            color: var(--bg-light);
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 2;
+        }
+
+       
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            text-decoration: none;
+            z-index: 999;
+            transition: transform 0.3s ease;
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+   
+        @media (max-width: 1200px) {
+            .canteen-cards-container {
+                grid-template-columns: 1fr 1fr;
+            }
+            .about-content {
+                flex-direction: column;
+            }
+            .about-image img {
+                margin-top: 40px;
+                box-shadow: 0px 15px 0px var(--primary);
+            }
+        }
+
+        @media (max-width: 992px) {
+            section {
+                padding: 60px 5%;
+            }
+            .navbar {
+                padding: 15px 5%;
+            }
+            .navbar-right {
+                display: none;
+            }
+            .hamburger {
+                display: block;
+            }
+            .mobile-nav {
+                display: none;
+                flex-direction: column;
+                background-color: #fff;
+                width: 100%;
+                position: absolute;
+                top: 73px;
+                left: 0;
+                padding: 20px 0;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+                z-index: 999;
+            }
+            .mobile-nav.active {
+                display: flex;
+            }
+            .mobile-nav a {
+                text-align: center;
+                padding: 15px 0;
+                width: 100%;
+                color: var(--darkest);
+                text-decoration: none;
+                font-weight: 600;
+                transition: background-color 0.3s;
+            }
+            .mobile-nav a:hover {
+                background-color: var(--bg-light);
+            }
+            .mobile-nav .btn-login {
+                margin: 15px auto 0 auto;
+                width: 120px;
+                text-align: center;
+            }
+
+            .contact-container {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+            .canteen-cards-container {
+                grid-template-columns: 1fr;
+            }
+            .canteen-card {
+                height: 300px;
+            }
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            section h2 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-left">
+            <a href="#home" class="logo">QuickBite</a>
+            <p class="tagline">take a bite, feel the delight</p>
+        </div>
+        <div class="navbar-right">
+            <a href="#home" class="nav-link">Home</a>
+            <a href="#menu" class="nav-link">Menu</a>
+            <a href="#about" class="nav-link">About Us</a>
+            <a href="#testimonials" class="nav-link">Testimonials</a>
+            <a href="#contact" class="nav-link">Contact</a>
+            <a href="#" class="btn-login">Login</a>
+        </div>
+        <div class="hamburger">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+    
+    <div class="mobile-nav">
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#menu" class="nav-link">Menu</a>
+        <a href="#about" class="nav-link">About Us</a>
+        <a href="#testimonials" class="nav-link">Testimonials</a>
+        <a href="#contact" class="nav-link">Contact</a>
+        <a href="#" class="btn-login">Login</a>
+    </div>
+
+
+    <section id="home" class="hero-section">
+        <div class="hero-text">
+            <h1>"Line से थक गए? हम भी।"</h1>
+            <p>That's why QuickBite serves your cravings before the bell rings.</p>
+        </div>
+        <div class="canteen-cards-container">
+            <div class="canteen-card">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="https://images.unsplash.com/photo-1547573854-74d2a71d0826?q=80&w=1887&auto=format&fit=crop" alt="Canteen">
+                        <h3>Tuck Shop Canteen</h3>
+                    </div>
+                    <div class="card-back">
+                        <h4>Speciality</h4>
+                        <p>Manchurian with Fried Rice</p>
+                        <a href="#menu" class="btn-menu">View Full Menu</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="canteen-card">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="https://images.unsplash.com/photo-1742281258189-3b933879867a?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dmVnJTIwdGhhbGl8ZW58MHx8MHx8fDA%3D" alt="Cafe">
+                        <h3>Tirupati Cafe</h3>
+                    </div>
+                    <div class="card-back">
+                        <h4>Speciality</h4>
+                        <p>Veg Thali</p>
+                        <a href="#menu" class="btn-menu">View Full Menu</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="canteen-card">
+                <div class="card-inner">
+                    <div class="card-front">
+                         <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?q=80&w=1887&auto=format&fit=crop" alt="Sandwich Shop">
+                        <h3>Asifa Sandwich Center</h3>
+                    </div>
+                    <div class="card-back">
+                        <h4>Speciality</h4>
+                        <p>Veg Mayo Cheese Toast Sandwich</p>
+                        <a href="#menu" class="btn-menu">View Full Menu</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="canteen-card">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="https://images.unsplash.com/photo-1603569283847-aa295f0d016a?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8anVpY2V8ZW58MHx8MHx8fDA%3D" alt="Juice Center">
+                        <h3>Indian Fresh Fruit Juice Center</h3>
+                    </div>
+                    <div class="card-back">
+                        <h4>Speciality</h4>
+                        <p>American Ice Cream Shake</p>
+                        <a href="#menu" class="btn-menu">View Full Menu</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu" class="menu-section">
+        <h2>Our Specials</h2>
+        <p class="menu-subtitle">A taste from our best canteens, just for you!</p>
+        <div class="menu-grid">
+            <div class="menu-item breakfast">
+                <img src="https://media.gettyimages.com/id/2201502652/photo/poha-jalebi-a-perfect-sweet-savory-duo.jpg?s=612x612&w=0&k=20&c=K95-FCteaJtzgHnFvfuKoZSNJv1A5RqaxqC7_aE3nUk=" alt="Poha">
+                <h3>Poha</h3>
+                <p>Light, fluffy, and a classic Indian breakfast to start your day right.</p>
+                <span class="price">₹40</span>
+            </div>
+            <div class="menu-item lunch">
+                <img src="https://images.unsplash.com/photo-1680993032090-1ef7ea9b51e5?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDZ8fHxlbnwwfHx8fHw%3D" alt="Veg Thali">
+                <h3>Veg Thali</h3>
+                <p>A complete meal with roti, sabzi, dal, rice, and salad.</p>
+                <span class="price">₹120</span>
+            </div>
+            <div class="menu-item snacks">
+                <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Samosa">
+                <h3>Samosa (2 pcs)</h3>
+                <p>Crispy, spicy, and the perfect companion for your chai break.</p>
+                <span class="price">₹30</span>
+            </div>
+            <div class="menu-item beverages">
+                <img src="https://plus.unsplash.com/premium_photo-1671379526961-1aebb82b317b?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8bWFzYWxhJTIwY2hhaXxlbnwwfHwwfHx8MA%3D%3D" alt="Masala Chai">
+                <h3>Masala Chai</h3>
+                <p>Hot, spiced tea to refresh your mind during long lectures.</p>
+                <span class="price">₹20</span>
+            </div>
+            <div class="menu-item snacks">
+                <img src="https://images.unsplash.com/photo-1750767396969-f37060ebe07d?w=400&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTh8fHZhZGElMjBwYXZ8ZW58MHx8MHx8fDA%3D" alt="Vada Pav">
+                <h3>Vada Pav</h3>
+                <p>The heart of Mumbai's street food, right here in our canteen.</p>
+                <span class="price">₹25</span>
+            </div>
+            <div class="menu-item lunch">
+                <img src="https://t4.ftcdn.net/jpg/15/10/79/01/240_F_1510790181_CQ6z16WNtheu2qUjNuRqxU9787TGdjNT.jpg" alt="Manchurian Fried Rice">
+                <h3>Manchurian Fry</h3>
+                <p>A delicious fusion of Chinese flavors, loved by everyone.</p>
+                <span class="price">₹90</span>
+            </div>
+             <div class="menu-item snacks">
+                <img src="https://t4.ftcdn.net/jpg/10/33/67/87/240_F_1033678704_PQKp2WBELWE0NPGJCnxe8NNuDwrwCK3n.jpg" alt="Maggi">
+                <h3>Masala Maggi</h3>
+                <p>Two-minute happiness, cooked with extra veggies and spices.</p>
+                <span class="price">₹50</span>
+            </div>
+            <div class="menu-item desserts">
+                <img src="https://t4.ftcdn.net/jpg/09/87/52/17/240_F_987521770_ALqR1wK1KU058QY8kQrHReJ5PvKJxZwJ.jpg" alt="Gulab Jamun">
+                <h3>Gulab Jamun (2 pcs)</h3>
+                <p>Sweet, soft, and warm. The perfect end to any meal.</p>
+                <span class="price">₹40</span>
+            </div>
+            <div class="menu-item beverages">
+                <img src="https://t3.ftcdn.net/jpg/01/60/53/86/240_F_160538657_aLEWrapDOGdbtuxs2mcCjq2BDvO3sCSJ.jpg" alt="Milkshake">
+                <h3>American Ice Cream Shake</h3>
+                <p>Thick, creamy and absolutely delightful. A treat for your tastebuds.</p>
+                <span class="price">₹80</span>
+            </div>
+        </div>
+    </section>
+    
+    
+    <div class="parallax-container">
+        <div class="parallax-bg"></div>
+        <div class="parallax-content">
+          
+        </div>
+    </div>
+
+    <section id="about" class="about-section">
+        <h2>Don't Just Study Hard, Snack Harder!</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p>Let's be real. That 15-minute break is too short to stand in a line. And that rumbling in your stomach during a lecture? Super distracting.</p>
+                <p>That's where <strong>QuickBite</strong> comes in. We've teamed up with your favorite campus canteens to bring their menus right to your fingertips. Order from your class, the library, or even while walking to the canteen. By the time you get there, your food will be ready and waiting.</p>
+                <p class="about-craving">Stop craving, start ordering. That Veg Mayo Cheese Sandwich isn't going to eat itself!</p>
+                <a href="#menu" class="btn-menu">Order Now & Skip the Line</a>
+            </div>
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1770&auto=format&fit=crop" alt="Delicious Food">
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials" class="testimonials-section">
+        <h2>What Our Friends Say</h2>
+        <div class="testimonial-container">
+            <div class="testimonial-card">
+                <p>"Bhai, class khatam hote hi order karta hu aur canteen pahunchte hi Vada Pav haath me. QuickBite ne life set kar di hai!"</p>
+                <h4>- Rohan Sharma</h4>
+                <span>(FY B.Tech)</span>
+            </div>
+            <div class="testimonial-card">
+                <p>"The Manchurian Fried Rice from Tuck Shop is my go-to. Thanks to QuickBite, I never miss it, even on busy days. No more lines, finally!"</p>
+                <h4>- Priya Singh</h4>
+                <span>(SY B.Com)</span>
+            </div>
+            <div class="testimonial-card">
+                <p>"Seriously, this is a game-changer. I used to skip lunch because of the long queues. Now I just order the Tirupati thali in advance. So convenient!"</p>
+                <h4>- Aditya Verma</h4>
+                <span>(TY BSc. IT)</span>
+            </div>
+             <div class="testimonial-card">
+                <p>"Exam time pe toh blessing hai ye. Library se hi cold coffee order kar leti hu. Time bach jaata hai and refreshment bhi ho jaata hai."</p>
+                <h4>- Anjali Mehta</h4>
+                <span>(Final Year, Arts)</span>
+            </div>
+             <div class="testimonial-card">
+                <p>"Asifa ka sandwich... uff! Pehle line dekh ke mann maar leta tha. Ab toh roz party. QuickBite rocks!"</p>
+                <h4>- Sameer Khan</h4>
+                <span>(FY B.E.)</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <h2>Get In Touch</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Contact Details</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Near Shedung Toll Plaza, Old Mumbai-Pune Highway, Panvel, Navi Mumbai, Maharashtra - 410206</p>
+                <p><i class="fas fa-phone"></i> +91 9854600445, +91 8456911735</p>
+                <p><i class="fas fa-envelope"></i> quickbite04@gmail.com</p>
+                <div class="map">
+                   <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3771.8687790117466!2d73.11989297587602!3d19.02551525287514!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7e57c3d1f0573%3A0x70529c1c9110757d!2sShedung%20Toll%20Plaza!5e0!3m2!1sen!2sin!4v1723114946356!5m2!1sen!2sin" width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+            <div class="contact-form">
+                <h3>Send us a Message</h3>
+                <form>
+                    <input type="text" name="name" placeholder="Your Name" required>
+                    <input type="email" name="email" placeholder="Your Email" required>
+                    <textarea name="message" rows="6" placeholder="Your Message" required></textarea>
+                    <button type="submit" class="btn-menu">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>© 2025 QuickBite. All Rights Reserved. Made with ❤️ for hungry students.</p>
+    </footer>
+
+    <a href="https://wa.me/919854600445" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+           
+            const hamburger = document.querySelector('.hamburger');
+            const mobileNav = document.querySelector('.mobile-nav');
+            const navLinks = document.querySelectorAll('.mobile-nav .nav-link');
+
+            hamburger.addEventListener('click', () => {
+                mobileNav.classList.toggle('active');
+               
+                if (mobileNav.classList.contains('active')) {
+                    hamburger.innerHTML = '<i class="fas fa-times"></i>';
+                } else {
+                    hamburger.innerHTML = '<i class="fas fa-bars"></i>';
+                }
+            });
+            
+           
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (mobileNav.classList.contains('active')) {
+                        mobileNav.classList.remove('active');
+                        hamburger.innerHTML = '<i class="fas fa-bars"></i>';
+                    }
+                });
+            });
+
+          
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
